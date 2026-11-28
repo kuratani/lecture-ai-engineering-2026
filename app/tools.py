@@ -88,6 +88,8 @@ def make_quiz(lecture: int) -> str:
 
     「第2回の確認問題を出して」のように、
     復習用の問題を求められたときに使う。
+    その回があるか分からなくても、まずこのツールを呼ぶこと。
+    範囲外の回なら、問題を作れる回の一覧を返す。
     """
     terms = [e for e in load_glossary() if e["lecture"] == lecture]
     if not terms:
