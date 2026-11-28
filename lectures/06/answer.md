@@ -22,7 +22,13 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
+- 取り組んだレベル：基礎
 - やったこと：
+  - `app/mcp_server.py` に `server.tool()(tools.get_lecture_summary)` の1行を追加した。エージェント側（`app/mcp_servers.json`、`app/mcp_agent.py`）は変えていない
 - 結果：
+  - `--list-tools` で、ツールが7個から8個になり、`glossary_get_lecture_summary` が追加された
+  - 「第2回では何を学びますか？」と質問すると、`glossary_get_lecture_summary({'lecture': 2})` が呼ばれ、第2回の要点をもとに回答した
+  - `uv run pytest -q` は 21 passed だった
 - 気づき・疑問：
+  - エージェントは起動するたびにツールの一覧をサーバーから取得するので、サーバー側に1行足すだけで使えるようになった
+  - 引数の型 `integer` と説明文は、関数の型ヒントと docstring から作られている。説明文の書き方で、モデルがツールを選ぶかどうかが変わりそうだ
