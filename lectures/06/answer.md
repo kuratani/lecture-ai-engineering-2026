@@ -4,11 +4,17 @@
 
 <!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 1 のツールの名前：
-- STEP 2 の [tool call]：
-- STEP 3 の [tool call]：
+- STEP 1 のツールの名前：glossary_search_glossary（第5回までのエージェントは search_materials）
+- STEP 2 の [tool call]：glossary_search_glossary({'query': '3レベル'})
+- STEP 3 の [tool call]：fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
 - STEP 4 の [tool call]：
+  - aws_aws___search_documentation({'search_phrase': 'Amazon S3 バージョニング とは'})
+  - aws_aws___search_documentation({'search_phrase': 'Using versioning in S3 buckets', 'topics': ['general']})
 - 気づき・疑問：
+  - AWS のツールは `aws_aws___search_documentation` のように、`aws` が2回付きます。設定ファイルのサーバー名 `aws_` の後ろに、サーバー側のツール名 `aws___search_documentation` がそのままつながるためです
+  - AWS サーバーを足すとツールが 7 個に増えました。STEP 4 の入力は 11,272 tokens で、STEP 2（709 tokens）の約16倍です。ツールの説明文と、検索結果の長さが効いていると考えられます
+  - STEP 4 では、モデルが最初に日本語で検索し、次に英語の言い回しと `topics` を足して検索し直しました（モデル応答 3 回）
+  - fetch は `robots.txt` を先に取得してから本文を取得していました。307 のリダイレクト先（docs の intro.md）も読んでいます
 
 ## 宿題
 
