@@ -190,6 +190,8 @@ def lambda_handler(event, context):
 
         # invoke_model用のリクエストペイロード
         request_payload = {
+            # 宿題（実装）：聞かれたことだけを短く答えさせ、出力トークン数を減らす
+            "system": [{"text": "質問に直接答えてください。聞かれていない補足や、参照先の案内は書かず、2 文以内で答えてください。"}],
             "messages": bedrock_messages,
             "inferenceConfig": {
                 "maxTokens": 512,
