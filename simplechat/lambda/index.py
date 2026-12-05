@@ -192,7 +192,7 @@ def lambda_handler(event, context):
         request_payload = {
             "messages": bedrock_messages,
             "inferenceConfig": {
-                "maxTokens": 512,
+                "maxTokens": 16,  # 発展2（2-2）の Green：わざと小さくして、回答が途中で切れる版にする
                 "stopSequences": [],
                 "temperature": 0.7,
                 "topP": 0.9
